@@ -1,0 +1,20 @@
+{
+  "name": "digital-student-portfolio-showcase",
+  "version": "1.0.0",
+  "description": "Development of a Digital Student Portfolio and Achievement Showcase with Certificate Verification, Resume Generation, and Skill-Based Student Discovery.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "student-portfolio",
+    "achievement-showcase",
+    "certificate-verification",
+    "resume-generator",
+    "skill-discovery"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioVerse — Digital Student Portfolio & Achievement Showcase</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#/" class="brand" data-nav="/">
+        <span class="brand-badge">FV</span>
+        <span>
+          <strong>FolioVerse</strong>
+          <small>Student Portfolio & Showcase</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#/" class="nav-link" data-route="discover">Discover Students</a>
+        <a href="#/verify" class="nav-link" data-route="verify">Verify Certificate</a>
+        <a href="#/resume" class="nav-link" data-route="resume">Resume Generator</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-actions">
+        <button id="theme-toggle" class="btn btn-ghost btn-icon" title="Toggle theme" aria-label="Toggle theme">
+          🌙
+        </button>
+        <div id="auth-controls"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="main-content"></main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>FolioVerse</strong> — Digital Student Portfolio & Achievement Showcase
+      </div>
+      <div class="footer-meta">
+        <span>Skill-Based Discovery</span>
+        <span>•</span>
+        <span>SHA-256 Certificate Verification</span>
+        <span>•</span>
+        <span>Instant Resume Generation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button class="auth-tab" data-auth-tab="register">Create Portfolio</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <h2>Welcome Back</h2>
+        <p class="muted">Sign in to manage your digital portfolio, certificates, and resume.</p>
+        <label class="field">
+          <span>Email or Username</span>
+          <input type="text" name="identifier" placeholder="arjun@student.edu" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+        <div class="demo-box">
+          <span class="demo-label">Quick Demo Access:</span>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-outline btn-sm" id="demo-student-btn">
+              Demo Student (Arjun)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="demo-verifier-btn">
+              Demo Faculty Verifier
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <h2>Create Student Portfolio</h2>
+        <p class="muted">Build your verified academic & technical identity in minutes.</p>
+        <div class="grid-2">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" name="full_name" placeholder="e.g. Kavya Menon" required />
+          </label>
+          <label class="field">
+            <span>Username</span>
+            <input type="text" name="username" placeholder="e.g. kavya_menon" required />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="kavya@student.edu" required />
+          </label>
+          <label class="field">
+            <span>Password (6+ chars)</span>
+            <input type="password" name="password" minlength="6" required />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Department / Major</span>
+            <input type="text" name="department" value="Computer Science & Engineering" />
+          </label>
+          <label class="field">
+            <span>Graduation Year</span>
+            <input type="number" name="grad_year" value="2026" min="2020" max="2032" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Headline</span>
+          <input type="text" name="headline" placeholder="e.g. Full-Stack Developer & AI Enthusiast" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Create My Portfolio</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
